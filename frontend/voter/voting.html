@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cast Ballot — SmartVote</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand"><img src="../assets/logo.svg" alt="SmartVote" /><span>SmartVote</span></a>
+        <div class="sidebar-section-label">Voter Portal</div>
+        <ul class="sidebar-nav">
+          <li><a href="voter-dashboard.html">&#127968; Dashboard</a></li>
+          <li><a href="available-elections.html" class="active">&#128499; Available Elections</a></li>
+          <li><a href="voting-history.html">&#128220; Voting History</a></li>
+          <li><a href="../results/published-results.html">&#128202; Published Results</a></li>
+          <li><a href="voter-profile.html">&#128100; My Profile</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-footer"><ul class="sidebar-nav"><li><button type="button" data-action="logout">&#128682; Logout</button></li></ul></div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left"><button type="button" class="sidebar-toggle-btn">&#9776;</button><strong>Secure Voting Booth</strong></div>
+        <div class="topbar-user"><span data-user-name style="font-weight:600;">Voter</span><div class="avatar-circle" data-user-initials>VT</div></div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 id="votingElectionTitle">Cast Your Secret Ballot</h1>
+            <p id="votingElectionMeta">Select one candidate below. Your choice is anonymized immediately upon submission.</p>
+          </div>
+          <a href="available-elections.html" class="btn btn-outline">Exit Booth</a>
+        </div>
+
+        <div id="votingStatusBanner" class="alert alert-info">
+          <strong>Secret Ballot Guarantee:</strong> Once submitted, your vote is final and cannot be linked back to your identity.
+        </div>
+
+        <section id="votingCandidatesGrid" class="candidate-grid" style="margin-bottom:1.5rem;">
+          <div class="card"><p style="margin:0;">Verifying eligibility &amp; loading candidates...</p></div>
+        </section>
+
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <strong>Selected Candidate:</strong>
+            <span id="selectedCandidateLabel" style="color:var(--sv-blue); font-weight:600;">None selected</span>
+          </div>
+          <button type="button" id="reviewVoteBtn" class="btn btn-primary btn-lg" disabled>Review &amp; Confirm Vote</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Screen Modal -->
+  <div id="voteConfirmModal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 style="margin:0;">Confirm Your Final Ballot</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeVoteConfirm">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-warning">
+          <strong>Important:</strong> You cannot change or withdraw your ballot after confirmation.
+        </div>
+        <p>You are about to cast your anonymous ballot for:</p>
+        <div class="card" style="background:var(--sv-bg); padding:1rem;">
+          <h3 id="confirmCandName" style="margin-bottom:0.25rem;"></h3>
+          <p id="confirmCandMeta" style="margin:0; font-size:0.88rem;"></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="cancelVoteConfirm">Change Selection</button>
+        <button type="button" class="btn btn-success" id="submitFinalVoteBtn">Confirm &amp; Cast Ballot</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/voter-voting.js"></script>
+</body>
+</html>

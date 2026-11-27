@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vote Confirmation — SmartVote</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand"><img src="../assets/logo.svg" alt="SmartVote" /><span>SmartVote</span></a>
+        <div class="sidebar-section-label">Voter Portal</div>
+        <ul class="sidebar-nav">
+          <li><a href="voter-dashboard.html">&#127968; Dashboard</a></li>
+          <li><a href="available-elections.html">&#128499; Available Elections</a></li>
+          <li><a href="voting-history.html">&#128220; Voting History</a></li>
+          <li><a href="../results/published-results.html">&#128202; Published Results</a></li>
+          <li><a href="voter-profile.html">&#128100; My Profile</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-footer"><ul class="sidebar-nav"><li><button type="button" data-action="logout">&#128682; Logout</button></li></ul></div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left"><button type="button" class="sidebar-toggle-btn">&#9776;</button><strong>Ballot Confirmation Receipt</strong></div>
+        <div class="topbar-user"><span data-user-name style="font-weight:600;">Voter</span><div class="avatar-circle" data-user-initials>VT</div></div>
+      </header>
+
+      <main class="page-content" style="max-width:740px;">
+        <section class="card" style="text-align:center; padding:2.5rem;">
+          <div class="icon-box green" style="width:64px; height:64px; font-size:1.8rem; margin:0 auto 1rem;">&#10004;</div>
+          <h1>Your Ballot Has Been Recorded!</h1>
+          <p>Thank you for participating. Your vote has been stored anonymously in the ballot vault.</p>
+
+          <div class="card" style="background:var(--sv-bg); text-align:left; margin:1.5rem 0;">
+            <p style="margin-bottom:0.45rem;"><strong>Election:</strong> <span id="receiptElection">—</span></p>
+            <p style="margin-bottom:0.45rem;"><strong>Participation Reference:</strong> <code id="receiptCode">—</code></p>
+            <p style="margin-bottom:0.45rem;"><strong>Recorded At:</strong> <span id="receiptTimestamp">—</span></p>
+            <p style="margin:0; font-size:0.84rem; color:var(--sv-text-light);">
+              Privacy Notice: Your selected candidate is intentionally omitted from this receipt and QR code.
+            </p>
+          </div>
+
+          <div id="receiptQrWrapper" style="margin:1.25rem auto; display:none;">
+            <img id="receiptQrImage" alt="Participation Verification QR Code" style="width:170px; height:170px; margin:0 auto; border:1px solid var(--sv-border); border-radius:12px; padding:0.5rem; background:#FFF;" />
+          </div>
+
+          <div style="display:flex; justify-content:center; gap:0.85rem; flex-wrap:wrap; margin-top:1.5rem;">
+            <button type="button" onclick="window.print()" class="btn btn-outline">Print Receipt</button>
+            <a href="voting-history.html" class="btn btn-navy">View Voting History</a>
+            <a href="voter-dashboard.html" class="btn btn-primary">Return to Dashboard</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/voter-confirmation.js"></script>
+</body>
+</html>

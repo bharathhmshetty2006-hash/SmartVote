@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Election Details — SmartVote</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand"><img src="../assets/logo.svg" alt="SmartVote" /><span>SmartVote</span></a>
+        <div class="sidebar-section-label">Voter Portal</div>
+        <ul class="sidebar-nav">
+          <li><a href="voter-dashboard.html">&#127968; Dashboard</a></li>
+          <li><a href="available-elections.html" class="active">&#128499; Available Elections</a></li>
+          <li><a href="voting-history.html">&#128220; Voting History</a></li>
+          <li><a href="../results/published-results.html">&#128202; Published Results</a></li>
+          <li><a href="voter-profile.html">&#128100; My Profile</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-footer"><ul class="sidebar-nav"><li><button type="button" data-action="logout">&#128682; Logout</button></li></ul></div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left"><button type="button" class="sidebar-toggle-btn">&#9776;</button><strong>Election Details</strong></div>
+        <div class="topbar-user"><span data-user-name style="font-weight:600;">Voter</span><div class="avatar-circle" data-user-initials>VT</div></div>
+      </header>
+
+      <main class="page-content">
+        <div style="margin-bottom:1rem;"><a href="available-elections.html" class="btn btn-outline btn-sm">&larr; Back to Elections</a></div>
+        <section class="card" id="electionDetailsCard" style="margin-bottom:1.5rem;">
+          <p style="margin:0;">Loading election details...</p>
+        </section>
+
+        <h2 style="font-size:1.3rem; margin-bottom:1rem;">Candidates &amp; Manifestos</h2>
+        <section id="detailsCandidatesGrid" class="candidate-grid">
+          <div class="card"><p style="margin:0;">Loading candidates...</p></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Manifesto Viewer Modal -->
+  <div id="manifestoModal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="manifestoTitle" style="margin:0;">Candidate Manifesto</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeManifestoModal">&times;</button>
+      </div>
+      <div class="modal-body" id="manifestoBody" style="white-space:pre-line;"></div>
+      <div class="modal-footer"><button type="button" class="btn btn-outline" id="okManifestoModal">Close</button></div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/voter-elections.js"></script>
+</body>
+</html>

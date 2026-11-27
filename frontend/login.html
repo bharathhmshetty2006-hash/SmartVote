@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — SmartVote</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="auth-page">
+  <aside class="auth-aside">
+    <div>
+      <a href="index.html" class="brand" style="color:#FFFFFF;">
+        <img src="assets/logo.svg" alt="SmartVote" />
+        <span>Smart<em style="color:var(--sv-cyan);">Vote</em></span>
+      </a>
+    </div>
+    <div>
+      <h2 style="font-size:2rem; margin-bottom:1rem;">Welcome back to SmartVote</h2>
+      <p>Sign in with your verified credentials to access active ballots, monitor election turnout, or review published results.</p>
+    </div>
+    <div style="font-size:0.85rem; color:rgba(255,255,255,0.68);">
+      Protected by server-side RBAC, rate limiting, and zero-knowledge ballot separation.
+    </div>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div style="margin-bottom:1.5rem;">
+        <h1 style="font-size:1.6rem;">Sign In</h1>
+        <p style="margin:0;">Enter your email and password to continue.</p>
+      </div>
+
+      <div id="authAlert" class="alert alert-danger" style="display:none;"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Email Address</label>
+          <input id="loginEmail" name="email" type="email" class="form-control" required autocomplete="email" placeholder="you@organisation.edu" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" class="form-control" required autocomplete="current-password" placeholder="Enter your password" />
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem; font-size:0.88rem;">
+          <a href="forgot-password.html">Forgot password?</a>
+          <a href="index.html">Back to Home</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+
+      <p style="text-align:center; margin-top:1.25rem; margin-bottom:0; font-size:0.9rem;">
+        New voter? <a href="register.html"><strong>Create an account</strong></a>
+      </p>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

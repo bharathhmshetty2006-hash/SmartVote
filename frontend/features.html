@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Features — SmartVote</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand"><img src="assets/logo.svg" alt="SmartVote" /><span>Smart<em>Vote</em></span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="features.html" class="active">Features</a></li>
+        <li><a href="results/published-results.html">Results</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Capabilities</span>
+        <h1>Everything Required for End-to-End Elections</h1>
+        <p>Seven integrated security, administration, voting, and analytics modules.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card card-hover"><div class="icon-box">&#128100;</div><h3>Role-Based Auth &amp; OTP</h3><p>Verified registration, password reset, and strict RBAC across Super Admin, Election Admin, and Voter roles.</p></div>
+        <div class="card card-hover"><div class="icon-box cyan">&#128197;</div><h3>Automated Election Lifecycle</h3><p>Draft, schedule, activate, auto-close, and certify elections with department-level eligibility.</p></div>
+        <div class="card card-hover"><div class="icon-box green">&#128444;</div><h3>Candidate Profiles &amp; Manifestos</h3><p>Upload photos to Supabase Storage, edit bios/manifestos, and display rich candidate cards.</p></div>
+        <div class="card card-hover"><div class="icon-box navy">&#128274;</div><h3>Anonymous Atomic Voting</h3><p>PostgreSQL `cast_anonymous_ballot` enforces eligibility, schedule, and single-vote constraints.</p></div>
+        <div class="card card-hover"><div class="icon-box">&#128202;</div><h3>Live Chart.js Analytics</h3><p>Automatic vote counting, turnout tracking, candidate percentages, bar/pie charts, and winner banners.</p></div>
+        <div class="card card-hover"><div class="icon-box cyan">&#128196;</div><h3>PDF, Excel &amp; QR Receipts</h3><p>Generate non-revealing QR participation receipts plus downloadable PDF and Excel election reports.</p></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+      <span>&copy; 2026 SmartVote.</span>
+      <a href="register.html">Get Started</a>
+    </div>
+  </footer>
+  <script src="js/ui.js"></script>
+</body>
+</html>

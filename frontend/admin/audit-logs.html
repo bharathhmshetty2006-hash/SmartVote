@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security &amp; Audit Logs — SmartVote</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand"><img src="../assets/logo.svg" alt="SmartVote" /><span>SmartVote</span></a>
+        <div class="sidebar-section-label">Administration</div>
+        <ul class="sidebar-nav">
+          <li><a href="admin-dashboard.html">&#128200; Dashboard</a></li>
+          <li><a href="manage-voters.html">&#128101; Voters</a></li>
+          <li><a href="manage-elections.html">&#128499; Elections</a></li>
+          <li><a href="manage-candidates.html">&#127942; Candidates</a></li>
+          <li><a href="results-management.html">&#128202; Results</a></li>
+          <li><a href="election-monitoring.html">&#128225; Analytics</a></li>
+          <li><a href="audit-logs.html" class="active">&#128220; Audit Logs</a></li>
+          <li><a href="admin-settings.html">&#9881; Settings</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-footer"><ul class="sidebar-nav"><li><button type="button" data-action="logout">&#128682; Logout</button></li></ul></div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left"><button type="button" class="sidebar-toggle-btn">&#9776;</button><strong>Security &amp; Audit Trail</strong></div>
+        <div class="topbar-user"><span data-user-name style="font-weight:600;">Admin</span><div class="avatar-circle" data-user-initials>AD</div></div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Audit Logs &amp; Security Events</h1>
+            <p>Privacy-preserving activity trail. Ballot choices are never recorded in audit logs.</p>
+          </div>
+          <button type="button" id="refreshLogsBtn" class="btn btn-outline">Refresh Logs</button>
+        </div>
+
+        <section class="card">
+          <div class="table-toolbar">
+            <div class="table-search">
+              <input id="logSearchInput" type="search" class="form-control" placeholder="Filter by action or resource ID..." />
+              <select id="logActionFilter" class="form-control" style="max-width:210px;">
+                <option value="">All Events</option>
+                <option value="AUTH_LOGIN">Login</option>
+                <option value="AUTH_LOGIN_FAILED">Failed Login</option>
+                <option value="ELECTION_CREATED">Election Created</option>
+                <option value="VOTE_CAST">Vote Cast (Anonymous)</option>
+                <option value="RESULTS_PUBLISHED">Results Published</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="sv-table">
+              <thead>
+                <tr><th>Timestamp</th><th>Action</th><th>Actor Role</th><th>Resource</th><th>Details</th><th>IP Address</th></tr>
+              </thead>
+              <tbody id="auditLogsBody">
+                <tr><td colspan="6" style="text-align:center;">Loading audit logs...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/admin-audit.js"></script>
+</body>
+</html>

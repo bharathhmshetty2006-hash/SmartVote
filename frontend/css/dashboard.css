@@ -1,0 +1,364 @@
+/* ============================================================================
+   SmartVote — Authenticated Dashboard, Admin & Voter Workspace Styles
+   ============================================================================ */
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 264px 1fr;
+  background: var(--sv-bg);
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  background: var(--sv-navy);
+  color: rgba(255, 255, 255, 0.85);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem 1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 200;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.4rem 0.6rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 1rem;
+  color: #FFFFFF;
+  font-family: var(--sv-font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.sidebar-brand img {
+  width: 32px;
+  height: 32px;
+}
+
+.sidebar-section-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.48);
+  padding: 0.75rem 0.75rem 0.35rem;
+  font-weight: 600;
+}
+
+.sidebar-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sidebar-nav a, .sidebar-nav button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.68rem 0.85rem;
+  border-radius: var(--sv-radius-sm);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.92rem;
+  font-weight: 500;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: all var(--sv-transition);
+}
+
+.sidebar-nav a:hover, .sidebar-nav button:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
+}
+
+.sidebar-nav a.active {
+  background: linear-gradient(135deg, var(--sv-blue), #1D4ED8);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.sidebar-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1rem;
+}
+
+/* ---------- Main Area & Topbar ---------- */
+.app-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  height: 68px;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--sv-border);
+  padding: 0 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.sidebar-toggle-btn {
+  display: none;
+  background: #FFFFFF;
+  border: 1px solid var(--sv-border);
+  border-radius: var(--sv-radius-sm);
+  padding: 0.45rem 0.65rem;
+  cursor: pointer;
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.avatar-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sv-blue), var(--sv-cyan));
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-content {
+  padding: 1.75rem;
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  font-size: 1.65rem;
+  margin-bottom: 0.2rem;
+}
+
+.page-header p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+/* ---------- KPI Stat Cards ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  background: #FFFFFF;
+  border: 1px solid var(--sv-border);
+  border-radius: var(--sv-radius-md);
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--sv-shadow-xs);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--sv-text-light);
+  margin-bottom: 0.35rem;
+}
+
+.stat-value {
+  font-family: var(--sv-font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--sv-navy);
+  line-height: 1.15;
+}
+
+.stat-meta {
+  font-size: 0.78rem;
+  color: var(--sv-text-light);
+  margin-top: 0.35rem;
+}
+
+/* ---------- Tables & Toolbars ---------- */
+.table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.table-search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  flex: 1;
+}
+
+.table-search .form-control {
+  max-width: 280px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--sv-border);
+  border-radius: var(--sv-radius-md);
+  background: #FFFFFF;
+}
+
+table.sv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+table.sv-table th {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  background: var(--sv-bg);
+  color: var(--sv-text-muted);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--sv-border);
+  white-space: nowrap;
+}
+
+table.sv-table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--sv-border);
+  color: var(--sv-text);
+  vertical-align: middle;
+}
+
+table.sv-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+table.sv-table tbody tr:hover {
+  background: #F8FAFC;
+}
+
+/* ---------- Candidate & Election Cards ---------- */
+.candidate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.candidate-card {
+  background: #FFFFFF;
+  border: 2px solid var(--sv-border);
+  border-radius: var(--sv-radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all var(--sv-transition);
+}
+
+.candidate-card:hover {
+  box-shadow: var(--sv-shadow-md);
+  border-color: #93C5FD;
+}
+
+.candidate-card.selected {
+  border-color: var(--sv-blue);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
+}
+
+.candidate-photo {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  background: linear-gradient(135deg, #E2E8F0, #CBD5E1);
+}
+
+.candidate-body {
+  padding: 1.25rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.candidate-actions {
+  margin-top: auto;
+  padding-top: 1rem;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.chart-box {
+  position: relative;
+  height: 320px;
+  width: 100%;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* ---------- Mobile Sidebar ---------- */
+@media (max-width: 960px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: fixed;
+    left: -280px;
+    top: 0;
+    width: 264px;
+    transition: left var(--sv-transition);
+  }
+  .sidebar.open {
+    left: 0;
+    box-shadow: var(--sv-shadow-lg);
+  }
+  .sidebar-toggle-btn {
+    display: inline-flex;
+  }
+  .page-content {
+    padding: 1.25rem 1rem;
+  }
+}

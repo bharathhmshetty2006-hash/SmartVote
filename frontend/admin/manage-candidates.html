@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Candidates — SmartVote</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand"><img src="../assets/logo.svg" alt="SmartVote" /><span>SmartVote</span></a>
+        <div class="sidebar-section-label">Administration</div>
+        <ul class="sidebar-nav">
+          <li><a href="admin-dashboard.html">&#128200; Dashboard</a></li>
+          <li><a href="manage-voters.html">&#128101; Voters</a></li>
+          <li><a href="manage-elections.html">&#128499; Elections</a></li>
+          <li><a href="manage-candidates.html" class="active">&#127942; Candidates</a></li>
+          <li><a href="results-management.html">&#128202; Results</a></li>
+          <li><a href="election-monitoring.html">&#128225; Analytics</a></li>
+          <li><a href="audit-logs.html">&#128220; Audit Logs</a></li>
+          <li><a href="admin-settings.html">&#9881; Settings</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-footer"><ul class="sidebar-nav"><li><button type="button" data-action="logout">&#128682; Logout</button></li></ul></div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left"><button type="button" class="sidebar-toggle-btn">&#9776;</button><strong>Candidate Management</strong></div>
+        <div class="topbar-user"><span data-user-name style="font-weight:600;">Admin</span><div class="avatar-circle" data-user-initials>AD</div></div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Manage Candidates</h1>
+            <p>Add candidate profiles, upload photos, and edit manifestos before voting begins.</p>
+          </div>
+          <button type="button" id="openCandidateModalBtn" class="btn btn-primary">+ Add Candidate</button>
+        </div>
+
+        <section class="card" style="margin-bottom:1.5rem;">
+          <div class="table-toolbar" style="margin-bottom:0;">
+            <div class="table-search">
+              <select id="candidateElectionFilter" class="form-control" style="max-width:340px;">
+                <option value="">All Elections</option>
+              </select>
+              <input id="candidateSearchInput" type="search" class="form-control" placeholder="Search candidate name or party..." />
+            </div>
+          </div>
+        </section>
+
+        <section id="candidatesGrid" class="candidate-grid">
+          <div class="card"><p style="margin:0;">Loading candidates...</p></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Candidate Modal -->
+  <div id="candidateModal" class="modal-backdrop">
+    <div class="modal-dialog" style="max-width:600px;">
+      <div class="modal-header">
+        <h3 id="candidateModalTitle" style="margin:0;">Add Candidate</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeCandidateModal">&times;</button>
+      </div>
+      <form id="candidateForm" enctype="multipart/form-data">
+        <input type="hidden" id="candId" />
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="candElectionId">Election *</label>
+            <select id="candElectionId" class="form-control" required></select>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="candName">Candidate Full Name *</label>
+              <input id="candName" class="form-control" type="text" required minlength="2" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="candDepartment">Department</label>
+              <input id="candDepartment" class="form-control" type="text" placeholder="Computer Science" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="candOrg">Organisation / Party / Slate</label>
+              <input id="candOrg" class="form-control" type="text" placeholder="Innovation Alliance" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="candPhoto">Candidate Photo (PNG/JPG/WebP, max 5MB)</label>
+              <input id="candPhoto" class="form-control" type="file" accept="image/png,image/jpeg,image/webp" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="candDescription">Short Bio / Summary</label>
+            <textarea id="candDescription" class="form-control" style="min-height:75px;"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="candManifesto">Manifesto &amp; Key Pledges</label>
+            <textarea id="candManifesto" class="form-control" style="min-height:110px;"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelCandidateModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Candidate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/admin-candidates.js"></script>
+</body>
+</html>

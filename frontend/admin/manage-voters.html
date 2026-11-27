@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Voters &amp; Users — SmartVote</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand"><img src="../assets/logo.svg" alt="SmartVote" /><span>SmartVote</span></a>
+        <div class="sidebar-section-label">Administration</div>
+        <ul class="sidebar-nav">
+          <li><a href="admin-dashboard.html">&#128200; Dashboard</a></li>
+          <li><a href="manage-voters.html" class="active">&#128101; Voters</a></li>
+          <li><a href="manage-elections.html">&#128499; Elections</a></li>
+          <li><a href="manage-candidates.html">&#127942; Candidates</a></li>
+          <li><a href="results-management.html">&#128202; Results</a></li>
+          <li><a href="election-monitoring.html">&#128225; Analytics</a></li>
+          <li><a href="audit-logs.html">&#128220; Audit Logs</a></li>
+          <li><a href="admin-settings.html">&#9881; Settings</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-footer"><ul class="sidebar-nav"><li><button type="button" data-action="logout">&#128682; Logout</button></li></ul></div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left"><button type="button" class="sidebar-toggle-btn">&#9776;</button><strong>User &amp; Voter Registry</strong></div>
+        <div class="topbar-user"><span data-user-name style="font-weight:600;">Admin</span><div class="avatar-circle" data-user-initials>AD</div></div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Manage Voters &amp; Users</h1>
+            <p>Search registered users, manage account activation, roles, and per-election eligibility.</p>
+          </div>
+          <button type="button" id="openEligibilityModalBtn" class="btn btn-primary">Manage Election Eligibility</button>
+        </div>
+
+        <section class="card">
+          <div class="table-toolbar">
+            <div class="table-search">
+              <input id="voterSearchInput" type="search" class="form-control" placeholder="Search by name, email, or department..." />
+              <select id="voterRoleFilter" class="form-control" style="max-width:180px;">
+                <option value="">All Roles</option>
+                <option value="voter">Voter</option>
+                <option value="election_admin">Election Admin</option>
+                <option value="super_admin">Super Admin</option>
+              </select>
+              <select id="voterStatusFilter" class="form-control" style="max-width:160px;">
+                <option value="">All Status</option>
+                <option value="true">Active</option>
+                <option value="false">Deactivated</option>
+              </select>
+            </div>
+            <button type="button" id="refreshVotersBtn" class="btn btn-outline btn-sm">Refresh</button>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="sv-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Department</th>
+                  <th>Role</th>
+                  <th>Verified</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="votersTableBody">
+                <tr><td colspan="7" style="text-align:center;">Loading users...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination" id="votersPagination"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Per-Election Eligibility Modal -->
+  <div id="eligibilityModal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 style="margin:0;">Assign / Remove Voter Eligibility</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeEligibilityModal">&times;</button>
+      </div>
+      <form id="eligibilityForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="eligElectionSelect">Select Election</label>
+            <select id="eligElectionSelect" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eligVoterSelect">Select Voter</label>
+            <select id="eligVoterSelect" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eligActionSelect">Eligibility State</label>
+            <select id="eligActionSelect" class="form-control">
+              <option value="true">Grant Eligibility (Eligible)</option>
+              <option value="false">Revoke Eligibility (Ineligible)</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelEligibilityModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Eligibility</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/admin-voters.js"></script>
+</body>
+</html>

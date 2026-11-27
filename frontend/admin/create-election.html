@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Election — SmartVote</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand"><img src="../assets/logo.svg" alt="SmartVote" /><span>SmartVote</span></a>
+        <div class="sidebar-section-label">Administration</div>
+        <ul class="sidebar-nav">
+          <li><a href="admin-dashboard.html">&#128200; Dashboard</a></li>
+          <li><a href="manage-voters.html">&#128101; Voters</a></li>
+          <li><a href="manage-elections.html" class="active">&#128499; Elections</a></li>
+          <li><a href="manage-candidates.html">&#127942; Candidates</a></li>
+          <li><a href="results-management.html">&#128202; Results</a></li>
+          <li><a href="election-monitoring.html">&#128225; Analytics</a></li>
+          <li><a href="audit-logs.html">&#128220; Audit Logs</a></li>
+          <li><a href="admin-settings.html">&#9881; Settings</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-footer"><ul class="sidebar-nav"><li><button type="button" data-action="logout">&#128682; Logout</button></li></ul></div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left"><button type="button" class="sidebar-toggle-btn">&#9776;</button><strong>Create Election</strong></div>
+        <div class="topbar-user"><span data-user-name style="font-weight:600;">Admin</span><div class="avatar-circle" data-user-initials>AD</div></div>
+      </header>
+
+      <main class="page-content" style="max-width:860px;">
+        <div class="page-header">
+          <div>
+            <h1>Create New Election</h1>
+            <p>Configure election details, voting schedule, eligibility scope, and governance rules.</p>
+          </div>
+          <a href="manage-elections.html" class="btn btn-outline">&larr; Back to Elections</a>
+        </div>
+
+        <form id="createElectionForm" class="card">
+          <div class="form-group">
+            <label class="form-label" for="elTitle">Election Title *</label>
+            <input id="elTitle" name="title" type="text" class="form-control" required minlength="3" placeholder="e.g., Student Council President Election 2026" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="elDesc">Description *</label>
+            <textarea id="elDesc" name="description" class="form-control" required placeholder="Describe the election purpose, positions, and voting instructions..."></textarea>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="elCategory">Category</label>
+              <select id="elCategory" name="category" class="form-control">
+                <option value="General">General</option>
+                <option value="Student Governance">Student Governance</option>
+                <option value="Departmental">Departmental</option>
+                <option value="Corporate Board">Corporate Board</option>
+                <option value="Association">Association</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="elDepartment">Department Restriction (Leave blank for all)</label>
+              <input id="elDepartment" name="department" type="text" class="form-control" placeholder="e.g., Computer Science" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="elStartsAt">Start Date &amp; Time *</label>
+              <input id="elStartsAt" name="starts_at" type="datetime-local" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="elEndsAt">End Date &amp; Time *</label>
+              <input id="elEndsAt" name="ends_at" type="datetime-local" class="form-control" required />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="elStatus">Initial Status</label>
+              <select id="elStatus" name="status" class="form-control">
+                <option value="draft">Draft (Hidden from voters)</option>
+                <option value="scheduled">Scheduled (Auto-activates at start time)</option>
+                <option value="active">Active Immediately</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="elEligibilityMode">Eligible Voters</label>
+              <select id="elEligibilityMode" name="allow_all_voters" class="form-control">
+                <option value="true">All Active Verified Voters (or matching department)</option>
+                <option value="false">Explicitly Whitelisted Voters Only</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+              <input id="elRequireVerified" type="checkbox" checked />
+              <span>Require verified email before casting a ballot</span>
+            </label>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1.5rem;">
+            <a href="manage-elections.html" class="btn btn-outline">Cancel</a>
+            <button type="submit" class="btn btn-primary">Create Election</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/admin-elections.js"></script>
+</body>
+</html>

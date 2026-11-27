@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security &amp; Settings — SmartVote</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand"><img src="../assets/logo.svg" alt="SmartVote" /><span>SmartVote</span></a>
+        <div class="sidebar-section-label">Administration</div>
+        <ul class="sidebar-nav">
+          <li><a href="admin-dashboard.html">&#128200; Dashboard</a></li>
+          <li><a href="manage-voters.html">&#128101; Voters</a></li>
+          <li><a href="manage-elections.html">&#128499; Elections</a></li>
+          <li><a href="manage-candidates.html">&#127942; Candidates</a></li>
+          <li><a href="results-management.html">&#128202; Results</a></li>
+          <li><a href="election-monitoring.html">&#128225; Analytics</a></li>
+          <li><a href="audit-logs.html">&#128220; Audit Logs</a></li>
+          <li><a href="admin-settings.html" class="active">&#9881; Settings</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-footer"><ul class="sidebar-nav"><li><button type="button" data-action="logout">&#128682; Logout</button></li></ul></div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left"><button type="button" class="sidebar-toggle-btn">&#9776;</button><strong>System &amp; Security Settings</strong></div>
+        <div class="topbar-user"><span data-user-name style="font-weight:600;">Admin</span><div class="avatar-circle" data-user-initials>AD</div></div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Security &amp; System Settings</h1>
+            <p>Review system security posture, backup exports, and administrator profile controls.</p>
+          </div>
+          <button type="button" id="downloadBackupBtn" class="btn btn-navy">Download JSON Backup</button>
+        </div>
+
+        <div class="grid-2">
+          <section class="card">
+            <h3>Security Controls Status</h3>
+            <ul style="list-style:none; padding:0; margin:0; display:grid; gap:0.75rem;">
+              <li style="display:flex; justify-content:space-between;"><span>Row Level Security (RLS)</span><span class="badge badge-active">Enabled</span></li>
+              <li style="display:flex; justify-content:space-between;"><span>Ballot Anonymity Isolation</span><span class="badge badge-active">Enforced</span></li>
+              <li style="display:flex; justify-content:space-between;"><span>API Rate Limiting</span><span class="badge badge-active">Active</span></li>
+              <li style="display:flex; justify-content:space-between;"><span>Duplicate Vote Lock</span><span class="badge badge-active">DB Unique + TX</span></li>
+              <li style="display:flex; justify-content:space-between;"><span>Backend Health</span><span id="healthBadge" class="badge badge-info">Checking...</span></li>
+            </ul>
+          </section>
+
+          <section class="card">
+            <h3>Administrator Profile</h3>
+            <form id="adminProfileForm">
+              <div class="form-group">
+                <label class="form-label" for="adminFullName">Full Name</label>
+                <input id="adminFullName" class="form-control" type="text" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="adminDepartment">Department / Unit</label>
+                <input id="adminDepartment" class="form-control" type="text" />
+              </div>
+              <button type="submit" class="btn btn-primary">Save Profile</button>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/admin-settings.js"></script>
+</body>
+</html>

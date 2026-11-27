@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voting History — SmartVote</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand"><img src="../assets/logo.svg" alt="SmartVote" /><span>SmartVote</span></a>
+        <div class="sidebar-section-label">Voter Portal</div>
+        <ul class="sidebar-nav">
+          <li><a href="voter-dashboard.html">&#127968; Dashboard</a></li>
+          <li><a href="available-elections.html">&#128499; Available Elections</a></li>
+          <li><a href="voting-history.html" class="active">&#128220; Voting History</a></li>
+          <li><a href="../results/published-results.html">&#128202; Published Results</a></li>
+          <li><a href="voter-profile.html">&#128100; My Profile</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-footer"><ul class="sidebar-nav"><li><button type="button" data-action="logout">&#128682; Logout</button></li></ul></div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left"><button type="button" class="sidebar-toggle-btn">&#9776;</button><strong>Participation History</strong></div>
+        <div class="topbar-user"><span data-user-name style="font-weight:600;">Voter</span><div class="avatar-circle" data-user-initials>VT</div></div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>My Voting History</h1>
+            <p>Shows elections you participated in and your receipt reference. Candidate choices are never stored or exposed.</p>
+          </div>
+        </div>
+        <section class="card">
+          <div class="table-wrapper">
+            <table class="sv-table">
+              <thead><tr><th>Election</th><th>Participation Receipt</th><th>Voted At</th><th>Election Status</th></tr></thead>
+              <tbody id="votingHistoryBody"><tr><td colspan="4" style="text-align:center;">Loading voting history...</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/voter-history.js"></script>
+</body>
+</html>

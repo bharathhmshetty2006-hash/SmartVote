@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Election Monitoring — SmartVote</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand"><img src="../assets/logo.svg" alt="SmartVote" /><span>SmartVote</span></a>
+        <div class="sidebar-section-label">Administration</div>
+        <ul class="sidebar-nav">
+          <li><a href="admin-dashboard.html">&#128200; Dashboard</a></li>
+          <li><a href="manage-voters.html">&#128101; Voters</a></li>
+          <li><a href="manage-elections.html">&#128499; Elections</a></li>
+          <li><a href="manage-candidates.html">&#127942; Candidates</a></li>
+          <li><a href="results-management.html">&#128202; Results</a></li>
+          <li><a href="election-monitoring.html" class="active">&#128225; Analytics</a></li>
+          <li><a href="audit-logs.html">&#128220; Audit Logs</a></li>
+          <li><a href="admin-settings.html">&#9881; Settings</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-footer"><ul class="sidebar-nav"><li><button type="button" data-action="logout">&#128682; Logout</button></li></ul></div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left"><button type="button" class="sidebar-toggle-btn">&#9776;</button><strong>Live Election Monitoring</strong></div>
+        <div class="topbar-user"><span data-user-name style="font-weight:600;">Admin</span><div class="avatar-circle" data-user-initials>AD</div></div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Election Monitoring &amp; Turnout</h1>
+            <p>Track real-time turnout across elections and compare participation rates.</p>
+          </div>
+          <div style="display:flex; gap:0.75rem; align-items:center;">
+            <select id="monitorElectionSelect" class="form-control" style="min-width:260px;"></select>
+            <button type="button" id="refreshMonitorBtn" class="btn btn-outline">Refresh</button>
+          </div>
+        </div>
+
+        <section class="stats-grid">
+          <div class="stat-card"><div><div class="stat-label">Eligible Voters</div><div class="stat-value" id="monEligible">—</div></div></div>
+          <div class="stat-card"><div><div class="stat-label">Ballots Cast</div><div class="stat-value" id="monCast">—</div></div></div>
+          <div class="stat-card"><div><div class="stat-label">Turnout %</div><div class="stat-value" id="monTurnout">—</div></div></div>
+          <div class="stat-card"><div><div class="stat-label">Election Status</div><div class="stat-value" id="monStatus" style="font-size:1.25rem;">—</div></div></div>
+        </section>
+
+        <div class="grid-2">
+          <section class="card">
+            <h3>Candidate Vote Distribution</h3>
+            <div class="chart-box"><canvas id="monitorBarChart"></canvas></div>
+          </section>
+          <section class="card">
+            <h3>Election Comparison (Votes &amp; Turnout)</h3>
+            <div class="chart-box"><canvas id="monitorCompareChart"></canvas></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/admin-monitoring.js"></script>
+</body>
+</html>

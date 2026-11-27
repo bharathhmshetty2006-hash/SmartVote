@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Results Management — SmartVote</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand"><img src="../assets/logo.svg" alt="SmartVote" /><span>SmartVote</span></a>
+        <div class="sidebar-section-label">Administration</div>
+        <ul class="sidebar-nav">
+          <li><a href="admin-dashboard.html">&#128200; Dashboard</a></li>
+          <li><a href="manage-voters.html">&#128101; Voters</a></li>
+          <li><a href="manage-elections.html">&#128499; Elections</a></li>
+          <li><a href="manage-candidates.html">&#127942; Candidates</a></li>
+          <li><a href="results-management.html" class="active">&#128202; Results</a></li>
+          <li><a href="election-monitoring.html">&#128225; Analytics</a></li>
+          <li><a href="audit-logs.html">&#128220; Audit Logs</a></li>
+          <li><a href="admin-settings.html">&#9881; Settings</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-footer"><ul class="sidebar-nav"><li><button type="button" data-action="logout">&#128682; Logout</button></li></ul></div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left"><button type="button" class="sidebar-toggle-btn">&#9776;</button><strong>Results &amp; Certification</strong></div>
+        <div class="topbar-user"><span data-user-name style="font-weight:600;">Admin</span><div class="avatar-circle" data-user-initials>AD</div></div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Results Management</h1>
+            <p>Review automated ballot tallies, publish official results, and export certified PDF/Excel reports.</p>
+          </div>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap; align-items:center;">
+            <select id="resultsElectionSelect" class="form-control" style="min-width:260px;"></select>
+            <button type="button" id="publishResultsBtn" class="btn btn-success">Publish Results</button>
+            <button type="button" id="exportPdfBtn" class="btn btn-outline">Export PDF</button>
+            <button type="button" id="exportExcelBtn" class="btn btn-outline">Export Excel</button>
+          </div>
+        </div>
+
+        <div id="winnerBanner" class="alert alert-info" style="display:none;"></div>
+
+        <section class="stats-grid">
+          <div class="stat-card"><div><div class="stat-label">Total Votes Cast</div><div class="stat-value" id="resTotalVotes">—</div></div></div>
+          <div class="stat-card"><div><div class="stat-label">Eligible Voters</div><div class="stat-value" id="resEligible">—</div></div></div>
+          <div class="stat-card"><div><div class="stat-label">Turnout Percentage</div><div class="stat-value" id="resTurnout">—</div></div></div>
+          <div class="stat-card"><div><div class="stat-label">Publication Status</div><div class="stat-value" id="resPublished" style="font-size:1.25rem;">—</div></div></div>
+        </section>
+
+        <div class="grid-2" style="margin-bottom:1.5rem;">
+          <section class="card"><h3>Vote Count (Bar Chart)</h3><div class="chart-box"><canvas id="resultsBarChart"></canvas></div></section>
+          <section class="card"><h3>Vote Share (Pie Chart)</h3><div class="chart-box"><canvas id="resultsPieChart"></canvas></div></section>
+        </div>
+
+        <section class="card">
+          <h3>Candidate-Wise Tally</h3>
+          <div class="table-wrapper">
+            <table class="sv-table">
+              <thead><tr><th>Rank</th><th>Candidate</th><th>Department</th><th>Votes</th><th>Percentage</th></tr></thead>
+              <tbody id="resultsTableBody"><tr><td colspan="5" style="text-align:center;">Select an election to view tally.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/results.js"></script>
+</body>
+</html>

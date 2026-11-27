@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — SmartVote</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body style="display:flex; min-height:100vh; align-items:center; justify-content:center;">
+  <div class="card" style="text-align:center; padding:2.5rem;">
+    <div class="spinner" style="margin:0 auto 1rem;"></div>
+    <p style="margin:0;">Routing to your SmartVote workspace...</p>
+  </div>
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script>
+    (async function () {
+      const token = window.SmartVoteAPI.getToken();
+      if (!token) { window.location.href = '../login.html'; return; }
+      try {
+        const res = await window.SmartVoteAPI.get('/users/profile');
+        const role = res?.profile?.role || 'voter';
+        window.location.href = (role === 'super_admin' || role === 'election_admin')
+          ? '../admin/admin-dashboard.html'
+          : '../voter/voter-dashboard.html';
+      } catch {
+        window.location.href = '../login.html';
+      }
+    })();
+  </script>
+</body>
+</html>

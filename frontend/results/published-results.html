@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Published Results — SmartVote</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand"><img src="../assets/logo.svg" alt="SmartVote" /><span>Smart<em>Vote</em></span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../features.html">Features</a></li>
+        <li><a href="published-results.html" class="active">Results</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="../login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="../register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Transparency</span>
+        <h1>Published Election Results</h1>
+        <p>Browse officially certified election outcomes across SmartVote.</p>
+      </div>
+      <section id="publishedResultsGrid" class="grid-2">
+        <div class="card"><p style="margin:0;">Loading published elections...</p></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/results.js"></script>
+</body>
+</html>

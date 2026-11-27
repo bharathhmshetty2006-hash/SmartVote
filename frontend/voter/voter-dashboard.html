@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voter Dashboard — SmartVote</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand"><img src="../assets/logo.svg" alt="SmartVote" /><span>SmartVote</span></a>
+        <div class="sidebar-section-label">Voter Portal</div>
+        <ul class="sidebar-nav">
+          <li><a href="voter-dashboard.html" class="active">&#127968; Dashboard</a></li>
+          <li><a href="available-elections.html">&#128499; Available Elections</a></li>
+          <li><a href="voting-history.html">&#128220; Voting History</a></li>
+          <li><a href="../results/published-results.html">&#128202; Published Results</a></li>
+          <li><a href="voter-profile.html">&#128100; My Profile</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-footer"><ul class="sidebar-nav"><li><button type="button" data-action="logout">&#128682; Logout</button></li></ul></div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left"><button type="button" class="sidebar-toggle-btn">&#9776;</button><strong>Voter Dashboard</strong></div>
+        <div class="topbar-user">
+          <div style="text-align:right;">
+            <div data-user-name style="font-weight:600; font-size:0.9rem;">Voter</div>
+            <div data-user-role style="font-size:0.76rem; color:var(--sv-text-light);">voter</div>
+          </div>
+          <div class="avatar-circle" data-user-initials>VT</div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Welcome, <span data-user-name>Voter</span></h1>
+            <p>View active ballots you are eligible for, track upcoming elections, and verify your participation.</p>
+          </div>
+          <a href="available-elections.html" class="btn btn-primary">Browse Elections</a>
+        </div>
+
+        <section class="stats-grid">
+          <div class="stat-card"><div><div class="stat-label">Active Elections</div><div class="stat-value" id="vStatActive">—</div></div><div class="icon-box green">&#128499;</div></div>
+          <div class="stat-card"><div><div class="stat-label">Upcoming Elections</div><div class="stat-value" id="vStatUpcoming">—</div></div><div class="icon-box">&#128197;</div></div>
+          <div class="stat-card"><div><div class="stat-label">Ballots You Cast</div><div class="stat-value" id="vStatVoted">—</div></div><div class="icon-box cyan">&#9989;</div></div>
+          <div class="stat-card"><div><div class="stat-label">Completed</div><div class="stat-value" id="vStatCompleted">—</div></div><div class="icon-box navy">&#127937;</div></div>
+        </section>
+
+        <div class="grid-2" style="align-items:start;">
+          <section class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+              <h3 style="margin:0;">Active &amp; Upcoming Elections</h3>
+              <a href="available-elections.html" class="btn btn-ghost btn-sm">See All &rarr;</a>
+            </div>
+            <div id="voterActiveList" style="display:grid; gap:0.85rem;">
+              <p style="color:var(--sv-text-light);">Loading elections...</p>
+            </div>
+          </section>
+
+          <section class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+              <h3 style="margin:0;">Notifications</h3>
+              <button type="button" id="markAllReadBtn" class="btn btn-ghost btn-sm">Mark All Read</button>
+            </div>
+            <div id="voterNotificationsList" style="display:grid; gap:0.75rem;">
+              <p style="color:var(--sv-text-light);">Loading notifications...</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/voter-dashboard.js"></script>
+</body>
+</html>

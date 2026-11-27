@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — SmartVote</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="auth-page">
+  <aside class="auth-aside">
+    <div>
+      <a href="index.html" class="brand" style="color:#FFFFFF;">
+        <img src="assets/logo.svg" alt="SmartVote" />
+        <span>Smart<em style="color:var(--sv-cyan);">Vote</em></span>
+      </a>
+    </div>
+    <div>
+      <h2 style="font-size:2rem; margin-bottom:1rem;">Register as an Eligible Voter</h2>
+      <p>Create your SmartVote account, verify your email via OTP, and participate in upcoming campus or organisational elections.</p>
+    </div>
+    <div style="font-size:0.85rem; color:rgba(255,255,255,0.68);">
+      Passwords are never stored in plain text. All accounts default to the standard Voter role.
+    </div>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-card" style="max-width:500px;">
+      <div style="margin-bottom:1.25rem;">
+        <h1 style="font-size:1.6rem;">Create Account</h1>
+        <p style="margin:0;">Fill in your details to register.</p>
+      </div>
+
+      <div id="authAlert" class="alert" style="display:none;"></div>
+
+      <form id="registerForm">
+        <div class="form-group">
+          <label class="form-label" for="regName">Full Name</label>
+          <input id="regName" name="full_name" type="text" class="form-control" required minlength="2" placeholder="Aarav Sharma" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regEmail">Email Address</label>
+          <input id="regEmail" name="email" type="email" class="form-control" required placeholder="aarav@university.edu" />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="regDept">Department</label>
+            <input id="regDept" name="department" type="text" class="form-control" placeholder="Computer Science" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regOrg">Organisation</label>
+            <input id="regOrg" name="organization" type="text" class="form-control" placeholder="Engineering College" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="regPassword">Password</label>
+            <input id="regPassword" name="password" type="password" class="form-control" required minlength="8" placeholder="Min 8 characters" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regConfirm">Confirm Password</label>
+            <input id="regConfirm" name="confirm_password" type="password" class="form-control" required minlength="8" placeholder="Repeat password" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Register &amp; Send Verification</button>
+      </form>
+
+      <!-- Inline OTP Verification Panel (shown after registration) -->
+      <form id="verifyOtpForm" style="display:none; margin-top:1.25rem; border-top:1px solid var(--sv-border); padding-top:1.25rem;">
+        <h3 style="font-size:1.05rem;">Verify Your Email (OTP)</h3>
+        <p style="font-size:0.88rem;">Enter the 6-digit code sent to your email address.</p>
+        <div class="form-group">
+          <label class="form-label" for="otpCode">6-Digit OTP Code</label>
+          <input id="otpCode" type="text" class="form-control" maxlength="6" pattern="[0-9]{6}" required placeholder="123456" />
+        </div>
+        <div style="display:flex; gap:0.65rem;">
+          <button type="submit" class="btn btn-success" style="flex:1;">Verify Email</button>
+          <button type="button" id="resendOtpBtn" class="btn btn-outline">Resend OTP</button>
+        </div>
+      </form>
+
+      <p style="text-align:center; margin-top:1.25rem; margin-bottom:0; font-size:0.9rem;">
+        Already registered? <a href="login.html"><strong>Sign In</strong></a>
+      </p>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

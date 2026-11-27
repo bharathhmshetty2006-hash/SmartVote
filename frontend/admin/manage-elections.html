@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Elections — SmartVote</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand"><img src="../assets/logo.svg" alt="SmartVote" /><span>SmartVote</span></a>
+        <div class="sidebar-section-label">Administration</div>
+        <ul class="sidebar-nav">
+          <li><a href="admin-dashboard.html">&#128200; Dashboard</a></li>
+          <li><a href="manage-voters.html">&#128101; Voters</a></li>
+          <li><a href="manage-elections.html" class="active">&#128499; Elections</a></li>
+          <li><a href="manage-candidates.html">&#127942; Candidates</a></li>
+          <li><a href="results-management.html">&#128202; Results</a></li>
+          <li><a href="election-monitoring.html">&#128225; Analytics</a></li>
+          <li><a href="audit-logs.html">&#128220; Audit Logs</a></li>
+          <li><a href="admin-settings.html">&#9881; Settings</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-footer"><ul class="sidebar-nav"><li><button type="button" data-action="logout">&#128682; Logout</button></li></ul></div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left"><button type="button" class="sidebar-toggle-btn">&#9776;</button><strong>Elections Management</strong></div>
+        <div class="topbar-user"><span data-user-name style="font-weight:600;">Admin</span><div class="avatar-circle" data-user-initials>AD</div></div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Manage Elections</h1>
+            <p>Create, schedule, activate, close, or edit elections and publish results.</p>
+          </div>
+          <a href="create-election.html" class="btn btn-primary">+ Create New Election</a>
+        </div>
+
+        <section class="card">
+          <div class="table-toolbar">
+            <div class="table-search">
+              <input id="electionSearchInput" type="search" class="form-control" placeholder="Search election title or category..." />
+              <select id="electionStatusFilter" class="form-control" style="max-width:180px;">
+                <option value="">All Statuses</option>
+                <option value="draft">Draft</option>
+                <option value="scheduled">Scheduled</option>
+                <option value="active">Active</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+            <button type="button" id="refreshElectionsBtn" class="btn btn-outline btn-sm">Refresh</button>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="sv-table">
+              <thead>
+                <tr>
+                  <th>Election Title</th>
+                  <th>Category / Dept</th>
+                  <th>Start Window</th>
+                  <th>End Window</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="electionsTableBody">
+                <tr><td colspan="6" style="text-align:center;">Loading elections...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Edit Election Modal -->
+  <div id="editElectionModal" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 style="margin:0;">Edit Election</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeEditElectionModal">&times;</button>
+      </div>
+      <form id="editElectionForm">
+        <input type="hidden" id="editElectionId" />
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="editTitle">Title</label>
+            <input id="editTitle" class="form-control" type="text" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editDescription">Description</label>
+            <textarea id="editDescription" class="form-control"></textarea>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="editStatus">Status</label>
+              <select id="editStatus" class="form-control">
+                <option value="draft">Draft</option>
+                <option value="scheduled">Scheduled</option>
+                <option value="active">Active</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editDepartment">Department (Optional)</label>
+              <input id="editDepartment" class="form-control" type="text" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="editStartsAt">Starts At</label>
+              <input id="editStartsAt" class="form-control" type="datetime-local" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editEndsAt">Ends At</label>
+              <input id="editEndsAt" class="form-control" type="datetime-local" required />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelEditElectionModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/admin-elections.js"></script>
+</body>
+</html>

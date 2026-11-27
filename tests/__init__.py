@@ -1,0 +1,1 @@
+"""SmartVote automated test suite."""

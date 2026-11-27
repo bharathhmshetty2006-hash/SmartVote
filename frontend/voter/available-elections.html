@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Available Elections — SmartVote</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a href="../index.html" class="sidebar-brand"><img src="../assets/logo.svg" alt="SmartVote" /><span>SmartVote</span></a>
+        <div class="sidebar-section-label">Voter Portal</div>
+        <ul class="sidebar-nav">
+          <li><a href="voter-dashboard.html">&#127968; Dashboard</a></li>
+          <li><a href="available-elections.html" class="active">&#128499; Available Elections</a></li>
+          <li><a href="voting-history.html">&#128220; Voting History</a></li>
+          <li><a href="../results/published-results.html">&#128202; Published Results</a></li>
+          <li><a href="voter-profile.html">&#128100; My Profile</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-footer"><ul class="sidebar-nav"><li><button type="button" data-action="logout">&#128682; Logout</button></li></ul></div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left"><button type="button" class="sidebar-toggle-btn">&#9776;</button><strong>Available Elections</strong></div>
+        <div class="topbar-user"><span data-user-name style="font-weight:600;">Voter</span><div class="avatar-circle" data-user-initials>VT</div></div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Available Elections</h1>
+            <p>Explore active, scheduled, and completed elections and check your voting status.</p>
+          </div>
+        </div>
+
+        <section class="card" style="margin-bottom:1.5rem;">
+          <div class="table-toolbar" style="margin-bottom:0;">
+            <div class="table-search">
+              <input id="availSearchInput" type="search" class="form-control" placeholder="Search elections..." />
+              <select id="availStatusFilter" class="form-control" style="max-width:190px;">
+                <option value="">All Visible</option>
+                <option value="active">Active Now</option>
+                <option value="scheduled">Upcoming</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section id="availableElectionsGrid" class="grid-2">
+          <div class="card"><p style="margin:0;">Loading elections...</p></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <script src="../js/voter-elections.js"></script>
+</body>
+</html>

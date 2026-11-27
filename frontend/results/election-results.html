@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Election Results — SmartVote</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../index.html" class="brand"><img src="../assets/logo.svg" alt="SmartVote" /><span>Smart<em>Vote</em></span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="published-results.html" class="active">Published Results</a></li>
+        <li><a href="../dashboard/index.html">My Dashboard</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="../login.html" class="btn btn-outline btn-sm">Sign In</a>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1 id="pubElectionTitle">Election Results</h1>
+          <p id="pubElectionDesc">Official certified tally computed from anonymous ballots.</p>
+        </div>
+        <a href="published-results.html" class="btn btn-outline">&larr; All Published Results</a>
+      </div>
+
+      <div id="winnerBanner" class="alert alert-success" style="display:none;"></div>
+
+      <section class="stats-grid">
+        <div class="stat-card"><div><div class="stat-label">Total Votes Cast</div><div class="stat-value" id="resTotalVotes">—</div></div></div>
+        <div class="stat-card"><div><div class="stat-label">Eligible Voters</div><div class="stat-value" id="resEligible">—</div></div></div>
+        <div class="stat-card"><div><div class="stat-label">Turnout Percentage</div><div class="stat-value" id="resTurnout">—</div></div></div>
+      </section>
+
+      <div class="grid-2" style="margin-bottom:1.5rem;">
+        <section class="card"><h3>Candidate Votes (Bar)</h3><div class="chart-box"><canvas id="resultsBarChart"></canvas></div></section>
+        <section class="card"><h3>Vote Distribution (Pie)</h3><div class="chart-box"><canvas id="resultsPieChart"></canvas></div></section>
+      </div>
+
+      <section class="card">
+        <h3>Official Candidate Tally</h3>
+        <div class="table-wrapper">
+          <table class="sv-table">
+            <thead><tr><th>Rank</th><th>Candidate</th><th>Department</th><th>Votes</th><th>Percentage</th></tr></thead>
+            <tbody id="resultsTableBody"><tr><td colspan="5" style="text-align:center;">Loading results...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/results.js"></script>
+</body>
+</html>
